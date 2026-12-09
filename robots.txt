@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://www.example.co.uk/sitemap.xml
+Sitemap: https://crash-dive.github.io/AlinaGardening/sitemap.xml
