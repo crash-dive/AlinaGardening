@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content="{{ .Description }}" />
+        <meta name="theme-color" content="#3B2C6E" />
+        <link rel="canonical" href="{{ .Permalink }}" />
+
+        <title>{{ .Title }}{{ if not .IsHome }} - Gardening by Alina{{ end }}</title>
+
+        {{ $shareImage := resources.Get "img/brand/share.png" }}
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Gardening by Alina" />
+        <meta property="og:locale" content="en_GB" />
+        <meta property="og:url" content="{{ .Permalink }}" />
+        <meta property="og:title" content="{{ .Title }}" />
+        <meta property="og:description" content="{{ .Description }}" />
+        <meta property="og:image" content="{{ $shareImage.Permalink }}" />
+        <meta property="og:image:width" content="{{ $shareImage.Width }}" />
+        <meta property="og:image:height" content="{{ $shareImage.Height }}" />
+        <meta property="og:image:alt" content="Gardening by Alina logo: Alina and her dog surrounded by wildflowers" />
+        <meta name="twitter:card" content="summary_large_image" />
+
+        {{ if .IsHome }}{{ partial "structured-data.html" . }}{{ end }}
+
+        {{ $faviconAppleTouch := resources.Get "/favicon-apple-touch.png" }}
+        {{ $favicon32 := resources.Get "/favicon-32x32.png" }}
+        {{ $favicon16 := resources.Get "/favicon-16x16.png" }}
+        {{ $favicon := resources.Get "/favicon.ico" }}
+        <link rel="apple-touch-icon" sizes="180x180" href="{{ $faviconAppleTouch.RelPermalink }}" />
+        <link rel="icon" type="image/png" sizes="32x32" href="{{ $favicon32.RelPermalink }}" />
+        <link rel="icon" type="image/png" sizes="16x16" href="{{ $favicon16.RelPermalink }}" />
+        <link rel="icon" type="image/x-icon" href="{{ $favicon.RelPermalink }}" />
+
+        {{ range resources.Match "fonts/*.woff2" }}
+            {{ .Publish }}
+        {{ end }}
+
+        {{ range slice "fraunces-800.woff2" "nunito-400.woff2" "caveat-700.woff2" }}
+            {{ $font := resources.Get (print "fonts/" .) }}
+            {{ $fontFingerprint := $font | fingerprint "sha512" }}
+            <link href="{{ $font.RelPermalink }}" rel="preload" as="font" type="font/woff2" integrity="{{ $fontFingerprint.Data.Integrity }}" crossorigin="anonymous" />
+        {{ end }}
+
+        {{ $stylesheets := slice "base" }}
+        {{ with .Params.css }}
+            {{ $stylesheets = $stylesheets | append . }}
+        {{ end }}
+        {{ if eq .Kind "404" }}
+            {{ $stylesheets = $stylesheets | append "home" }}
+        {{ end }}
+        {{ range $stylesheets }}
+            {{ $css := resources.Get (print "css/" . ".css") | minify | fingerprint "sha512" }}
+            <link href="{{ $css.RelPermalink }}" rel="stylesheet" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous" />
+        {{ end }}
+    </head>
+    <body>
+        <a class="skip-link" href="#main">Skip to content</a>
+        <header class="site-header">
+            <a class="brand" href="/" aria-label="Gardening by Alina home">
+                {{ $logo := (resources.Get "img/brand/logo-wordmark.png").Resize "400x webp q90" }}
+                <img src="{{ $logo.RelPermalink }}" alt="Gardening by Alina" width="{{ div $logo.Width 3 }}" height="{{ div $logo.Height 3 }}" />
+            </a>
+            <nav class="main-nav" aria-label="Main">
+                <a class="nav-link" href="/#about">About</a>
+                <a class="nav-link" href="/#work">Before &amp; After</a>
+                <a class="nav-link" href="/#services">Services</a>
+                <a class="nav-link" href="/#happy-customers">Happy Customers</a>
+                <a class="btn btn--small btn--yellow" href="/#contact">Contact</a>
+            </nav>
+        </header>
+        <main id="main">
+            {{ block "main" . }}
+                {{ .Content }}
+            {{ end }}
+        </main>
+        <footer class="site-footer">
+            <span>&copy; {{ now.Year }} Gardening by Alina · Sheffield</span>
+            <span>Peat-free · Pesticide-free · Made with muddy knees</span>
+        </footer>
+    </body>
+</html>

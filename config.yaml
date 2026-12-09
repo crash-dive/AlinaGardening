@@ -1,0 +1,18 @@
+baseURL: "https://www.example.co.uk/"
+title: "Gardening by Alina"
+locale: "en-GB"
+disableKinds: ["taxonomy", "RSS"]
+enableRobotsTXT: true
+disableHugoGeneratorInject: true
+sitemap:
+    changefreq: monthly
+security:
+    allowContent: ['.*']
+
+# Contact details and other site-wide text.
+params:
+    email: "alina.smith@live.com"
+    phoneDisplay: "07798606767"
+    phoneLink: "+447798606767"
+    whatsappLink: "447798606767"   # wa.me format: country code, no "+" or spaces
+

@@ -1,0 +1,17 @@
+# Visual Studio
+.vs/
+
+# Build Folders
+bin/
+obj/
+logs/
+resources/
+public/
+
+# Build Files
+.hugo_build.lock
+
+# Package Managers
+packages/
+node_modules/
+npm-debug.log

@@ -1,0 +1,2 @@
+{{- /* A cartoon drawing pin. Usage: partial "pin.html" (dict "colour" "yellow" "side" "left") */ -}}
+<span class="pin pin--{{ .side }} pin--{{ .colour }}" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" focusable="false"><circle cx="17" cy="17" r="11" fill="#3B2C6E"/><circle class="pin-head" cx="14" cy="14" r="11" stroke="#3B2C6E" stroke-width="2.5"/><circle cx="11" cy="11" r="3" fill="#fff" opacity=".8"/></svg></span>

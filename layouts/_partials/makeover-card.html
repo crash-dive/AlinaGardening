@@ -1,0 +1,16 @@
+{{- /* One "Before & After" card. Expects an item from data/makeovers.yaml. */ -}}
+<article class="makeover">
+    <div class="makeover-photos">
+        {{- range $stage := slice "before" "after" }}
+        {{- $photo := index $ $stage -}}
+        {{- with resources.Get (printf "img/photos/%s" $photo.image) }}
+        {{- $img := .Fill "600x800 webp q80 Center" }}
+        <figure class="makeover-figure makeover-figure--{{ $stage }}">
+            <img src="{{ $img.RelPermalink }}" alt="{{ $photo.alt }}" width="{{ $img.Width }}" height="{{ $img.Height }}" loading="lazy" decoding="async" />
+            <figcaption class="handwritten">{{ if eq $stage "after" }}after!{{ else }}before{{ end }}</figcaption>
+        </figure>
+        {{- end }}
+        {{- end }}
+    </div>
+    <h3 class="makeover-title">{{ .title }}</h3>
+</article>

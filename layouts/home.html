@@ -1,0 +1,87 @@
+{{ define "main" }}
+{{ $site := site.Params }}
+
+<section class="hero">
+    <div class="hero-inner">
+        {{ partial "meadow-scene.html" . }}
+        <h1 class="hero-title">Sheffield Gardener</h1>
+        <p class="hero-text">I rescue tired gardens, plant native flowers for the bees, and help you grow your own — all peat-free and pesticide-free.</p>
+        <div class="btn-row">
+            <a class="btn btn--pink" href="#contact">Book a garden visit</a>
+            <a class="btn btn--white" href="#work">See my work</a>
+        </div>
+    </div>
+</section>
+
+<section class="section band-plum" id="about" aria-labelledby="about-title">
+    <div class="about">
+        {{ $alina := (resources.Get "img/brand/alina-illustration.png").Resize "640x webp q85" }}
+        <div class="about-portrait">
+            <img src="{{ $alina.RelPermalink }}" alt="Illustration of Alina and her dog among wildflowers" width="{{ $alina.Width }}" height="{{ $alina.Height }}" loading="lazy" decoding="async" />
+        </div>
+        <div class="about-text">
+            <h2 class="section-title" id="about-title">Hi, I'm Alina</h2>
+            <p>[A few lines about you: how you got into gardening, what you love about Sheffield gardens.]</p>
+            <p class="handwritten about-dog">…and that's Ruby, my trusty helper!</p>
+        </div>
+    </div>
+</section>
+
+<section class="section band-dotted-pink band-edged" id="work" aria-labelledby="work-title">
+    <h2 class="section-title section-title--centred" id="work-title">Before &amp; After</h2>
+    <p class="section-subtitle section-title--centred handwritten">Transforming your garden</p>
+    <div class="makeover-grid">
+        {{ range .Params.makeovers }}
+            {{ partial "makeover-card.html" . }}
+        {{ end }}
+    </div>
+</section>
+
+<section class="section band-plum" id="services" aria-labelledby="services-title">
+    <h2 class="section-title section-title--centred" id="services-title">Services</h2>
+    <p class="section-subtitle section-title--centred handwritten">How can I help?</p>
+    <ul class="service-grid">
+        {{ range site.Home.Params.services }}
+            <li class="service-card service-card--{{ .colour }} shadow--{{ .shadow }}">
+                <h3 class="service-title">{{ .title }}</h3>
+                <p class="service-text">{{ .text }}</p>
+            </li>
+        {{ end }}
+    </ul>
+</section>
+
+<section class="section band-dotted-pink band-edged" id="happy-customers" aria-labelledby="happy-customers-title">
+    <h2 class="section-title section-title--centred" id="happy-customers-title">Happy Customers</h2>
+    <p class="section-subtitle section-title--centred handwritten">What customers say about me</p>
+    <div class="notes">
+        {{ range .Params.testimonials }}
+            <figure class="note note--{{ .colour }}" style="--tilt: {{ .tilt }}deg">
+                {{ partial "pin.html" (dict "colour" .pin "side" "left") }}
+                {{ partial "pin.html" (dict "colour" .pin "side" "right") }}
+                <blockquote class="note-quote handwritten">“{{ .quote }}”</blockquote>
+                <figcaption class="note-name">— {{ .name }}, {{ .area }}</figcaption>
+            </figure>
+        {{ end }}
+    </div>
+</section>
+
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+    <h2 class="section-title section-title--centred" id="contact-title">Contact Alina</h2>
+    <p class="contact-text">Tell me about your garden — big, small or completely wild.</p>
+    <div class="contact-buttons">
+        <a class="btn btn--big btn--pink" href="tel:{{ $site.phoneLink }}">
+            {{ partial "icon.html" "phone" }}
+            <span class="btn-label">Call<span class="btn-detail">{{ $site.phoneDisplay }}</span></span>
+        </a>
+        <a class="btn btn--big btn--teal" href="https://wa.me/{{ $site.whatsappLink }}" target="_blank" rel="noopener">
+            {{ partial "icon.html" "whatsapp" }}
+            <span class="btn-label">WhatsApp<span class="btn-detail">Message Me</span></span>
+        </a>
+        <a class="btn btn--big btn--yellow" href="mailto:{{ $site.email }}">
+            {{ partial "icon.html" "email" }}
+            <span class="btn-label">Email<span class="btn-detail">{{ $site.email }}</span></span>
+        </a>
+    </div>
+</section>
+
+{{ end }}

@@ -1,0 +1,49 @@
+{{- $site := site.Params -}}
+{{- $logo := resources.Get "img/brand/logo-wordmark.png" -}}
+{{- $share := resources.Get "img/brand/share.png" -}}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "LocalBusiness",
+            "@id": {{ printf "%s#business" site.Home.Permalink }},
+            "name": "Gardening by Alina",
+            "url": {{ site.Home.Permalink }},
+            "logo": {{ $logo.Permalink }},
+            "image": {{ $share.Permalink }},
+            "description": "Garden rescues, native wildlife planting, grow-your-own help and gentle garden care in Sheffield. Peat-free and pesticide-free.",
+            "email": {{ $site.email }},
+            "telephone": {{ $site.phoneLink }},
+            "areaServed": {
+                "@type": "City",
+                "name": "Sheffield"
+            },
+            "knowsAbout": [
+                {{- range $index, $service := site.Home.Params.services }}{{ if $index }}, {{ end }}{{ $service.title }}{{ end -}}
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": {{ printf "%s#website" site.Home.Permalink }},
+            "url": {{ site.Home.Permalink }},
+            "name": "Gardening by Alina",
+            "inLanguage": "en-GB",
+            "publisher": {
+                "@id": {{ printf "%s#business" site.Home.Permalink }}
+            }
+        },
+        {
+            "@type": "WebPage",
+            "@id": {{ printf "%s#webpage" .Permalink }},
+            "url": {{ .Permalink }},
+            "name": {{ .Title }},
+            "description": {{ .Description }},
+            "inLanguage": "en-GB",
+            "isPartOf": {
+                "@id": {{ printf "%s#website" site.Home.Permalink }}
+            }
+        }
+    ]
+}
+</script>
